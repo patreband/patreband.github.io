@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>patre — Parasite</title>
+<meta name="description" content="Listen to Parasite by patre on Spotify, Apple Music, YouTube Music and Tidal.">
+<meta property="og:title" content="patre — Parasite">
+<meta property="og:description" content="Listen now on your platform.">
+<meta property="og:image" content="og.jpg">
+<meta property="og:type" content="music.song">
+<meta name="theme-color" content="#0b1a1c">
+
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1923476632159613');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=1923476632159613&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel -->
+
+<style>
+  :root {
+    --bg: #0b1a1c;
+    --text: #e8efee;
+    --muted: #8fa5a3;
+    --accent: #8fe3c0;
+    --line: rgba(232, 239, 238, 0.16);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { min-height: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+  .backdrop {
+    position: fixed; inset: -60px;
+    background: url("cover.jpg") center / cover no-repeat;
+    filter: blur(40px) saturate(1.1) brightness(0.45);
+    z-index: 0;
+  }
+  .backdrop::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(11,26,28,0.2) 0%, rgba(11,26,28,0.85) 70%);
+  }
+  main {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 420px;
+    padding: 40px 22px calc(32px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; align-items: center;
+  }
+  .cover {
+    width: 100%; max-width: 300px; height: auto; aspect-ratio: 1 / 1;
+    border-radius: 6px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+    display: block;
+  }
+  h1 {
+    margin-top: 26px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    font-size: 30px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .artist {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 14px;
+    letter-spacing: 0.2em;
+  }
+  .links {
+    width: 100%;
+    margin-top: 28px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .btn {
+    display: flex; align-items: center; justify-content: space-between;
+    width: 100%;
+    padding: 16px 18px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: rgba(11, 26, 28, 0.55);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    color: var(--text);
+    text-decoration: none;
+    font-size: 16px;
+    transition: border-color .15s, background .15s, transform .1s;
+  }
+  .btn span:last-child {
+    font-size: 13px; color: var(--muted);
+    letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .btn:hover { border-color: rgba(232,239,238,0.4); }
+  .btn:active { transform: scale(0.99); }
+  .btn.primary {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #0b1a1c;
+    font-weight: 600;
+  }
+  .btn.primary span:last-child { color: #0b1a1c; opacity: 0.7; }
+  .social {
+    margin-top: 28px;
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+  }
+  .social:hover { color: var(--text); }
+</style>
+</head>
+<body>
+  <div class="backdrop" aria-hidden="true"></div>
+  <main>
+    <img class="cover" src="cover.jpg" alt="patre — Parasite cover art" width="1000" height="1000">
+    <h1>Parasite</h1>
+    <p class="artist">patre</p>
+
+    <nav class="links">
+      <a class="btn primary" data-platform="spotify"
+         href="https://open.spotify.com/track/6ELYi5018vjJ4h1diuDBoO">
+        <span>Spotify</span><span>Play</span>
+      </a>
+      <a class="btn" data-platform="apple_music"
+         href="https://music.apple.com/us/album/parasite/6831850779?i=6831850780">
+        <span>Apple Music</span><span>Play</span>
+      </a>
+      <a class="btn" data-platform="youtube_music"
+         href="https://music.youtube.com/watch?v=Ps1LqaE-A24">
+        <span>YouTube Music</span><span>Play</span>
+      </a>
+      <a class="btn" data-platform="tidal"
+         href="https://tidal.com/track/576805752">
+        <span>Tidal</span><span>Play</span>
+      </a>
+    </nav>
+
+    <a class="social" data-platform="instagram"
+       href="https://www.instagram.com/patrebandofficial/">@patrebandofficial</a>
+  </main>
+
+<script>
+  // Fire pixel events on click, then navigate after a short delay
+  // so the event has time to be sent before the page unloads.
+  document.querySelectorAll('a[data-platform]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var platform = link.getAttribute('data-platform');
+      var url = link.href;
+      if (typeof fbq !== 'function') return; // pixel blocked: just follow the link
+
+      e.preventDefault();
+      fbq('trackCustom', 'StreamClick', { platform: platform });
+      if (platform === 'spotify') {
+        fbq('trackCustom', 'SpotifyClick');
+      }
+
+      var done = false;
+      function go() { if (!done) { done = true; window.location.href = url; } }
+      setTimeout(go, 300);
+    });
+  });
+</script>
+</body>
+</html>
