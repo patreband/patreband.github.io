@@ -170,9 +170,24 @@ src="https://www.facebook.com/tr?id=1923476632159613&ev=PageView&noscript=1"></n
         fbq('trackCustom', 'SpotifyClick');
       }
 
+      // Navigate as soon as the pixel request for this click has gone out
+      // (seen as a resource entry), or after 1.2 s at most.
       var done = false;
       function go() { if (!done) { done = true; window.location.href = url; } }
-      setTimeout(go, 300);
+      var wanted = platform === 'spotify' ? 'ev=SpotifyClick' : 'ev=StreamClick';
+      try {
+        var obs = new PerformanceObserver(function (list) {
+          list.getEntries().forEach(function (entry) {
+            if (entry.name.indexOf('facebook.com/tr') !== -1 &&
+                entry.name.indexOf(wanted) !== -1) {
+              obs.disconnect();
+              setTimeout(go, 50);
+            }
+          });
+        });
+        obs.observe({ type: 'resource', buffered: false });
+      } catch (err) { /* older browsers: rely on the timeout */ }
+      setTimeout(go, 1200);
     });
   });
 </script>
